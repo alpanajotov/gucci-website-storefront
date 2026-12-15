@@ -1,0 +1,65 @@
+/* Buttons, links, fields. In the components layer so utilities can override. */
+@layer components {
+  /* ---------- Buttons: square, 48px, uppercase label ---------- */
+  .btn {
+    @apply type-label inline-flex min-h-control cursor-pointer items-center justify-center gap-2 border border-transparent px-8 py-3 text-center transition-colors duration-200 ease-glide;
+  }
+
+  /* The one main action in a view. */
+  .btn-primary {
+    @apply border-ink bg-ink text-paper hover:border-ink-hover hover:bg-ink-hover;
+  }
+
+  .btn-secondary {
+    @apply border-ink bg-transparent text-ink hover:bg-ink hover:text-paper;
+  }
+
+  /* Sits on photography. */
+  .btn-inverse {
+    @apply border-paper bg-paper text-ink hover:bg-transparent hover:text-paper;
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    @apply pointer-events-none border-line bg-stage text-muted;
+  }
+
+  .btn-block {
+    @apply w-full;
+  }
+
+  /* Header actions and close buttons. Needs an aria-label. */
+  .btn-icon {
+    @apply inline-flex size-tap cursor-pointer items-center justify-center rounded-full transition-opacity duration-200 hover:opacity-60;
+  }
+
+  /* ---------- Links ---------- */
+
+  /* Inline and standalone actions: underlined, underline clears on hover. */
+  .link {
+    @apply cursor-pointer underline decoration-current decoration-1 underline-offset-[0.35em] transition-[text-decoration-color] duration-200 hover:decoration-transparent;
+  }
+
+  /* Navigation and footers: underline appears on hover. */
+  .link-nav {
+    @apply underline decoration-transparent decoration-1 underline-offset-[0.35em] transition-[text-decoration-color] duration-200 hover:decoration-current;
+  }
+
+  /* Category rail: quiet until current. */
+  .link-tab {
+    @apply type-small inline-flex min-h-tap items-center whitespace-nowrap text-muted transition-colors duration-200 hover:text-ink;
+  }
+
+  .link-tab[aria-current="page"] {
+    @apply font-semibold uppercase text-ink;
+  }
+
+  /* ---------- Fields: underline only ---------- */
+  .field {
+    @apply type-lead min-h-control w-full rounded-none border-b border-ink bg-transparent py-2 placeholder:text-muted;
+  }
+
+  .field[aria-invalid="true"] {
+    @apply border-danger;
+  }
+}

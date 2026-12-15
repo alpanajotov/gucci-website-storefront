@@ -1,0 +1,58 @@
+/* Responsive layout primitives. Components in src/components/ui wrap these. */
+
+/* Fluid page width with the shared gutter. */
+@utility container-page {
+  width: 100%;
+  max-width: 120rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Readable measure for long text. */
+@utility container-prose {
+  width: 100%;
+  max-width: calc(40rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-space {
+  padding-block: var(--section);
+}
+
+/* Edge-to-edge tiles: 2 columns, 3 from md, 4 from lg. */
+@utility grid-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--seam);
+
+  @variant md {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @variant lg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Product detail: stacked, then information left and purchase column right. */
+@utility grid-detail {
+  display: grid;
+  gap: 2rem;
+
+  @variant lg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem);
+    column-gap: 6rem;
+  }
+}
+
+/* One scrolling line for category links; never wraps. */
+@utility scroll-rail {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
