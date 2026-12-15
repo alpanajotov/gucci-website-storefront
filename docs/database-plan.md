@@ -160,6 +160,8 @@ Rollback: the arrays stay until step 5. The project is not a git repository, so
 
 - **The build needs a reachable, seeded database.** With Cache Components,
   `generateStaticParams` must return at least one product.
-- There is no admin screen; products and stock are edited with SQL or
-  `drizzle-kit studio`.
+- There is no admin screen; products and stock are edited with SQL or in
+  the Neon console. Drizzle Studio is deliberately not set up: drizzle-kit
+  0.31.11's Studio accepts requests from any website and runs the SQL it is
+  sent with your database credentials.
 - Stock per size needs variants, which are out of scope for now.

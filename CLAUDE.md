@@ -48,4 +48,7 @@ Edit `src/db/schema.ts`, then `npm run db:generate`, read the SQL in `drizzle/`,
 and `npm run db:migrate`. Do not use `drizzle-kit push`. The seed
 (`npm run db:seed`) only adds missing rows; it never overwrites edits.
 
+Do not run `drizzle-kit studio` (any version before a documented fix): it answers
+any website's requests with your database login. Use the Neon console or SQL.
+
 Background: `docs/database-plan.md`.
