@@ -160,6 +160,15 @@ Rollback: the arrays stay until step 5. The project is not a git repository, so
 
 - **The build needs a reachable, seeded database.** With Cache Components,
   `generateStaticParams` must return at least one product.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:a44083339aaf41a1ff808ed55292766b25e2b0ba60ff75da58d6fd806d7960ff -->
+
 - There is no admin screen; products and stock are edited with SQL or
-  `drizzle-kit studio`.
+  `npm run db:studio`. The Studio command requires Node.js 22.15+ (or 23.5+
+  on the 23.x line), listens only on `127.0.0.1`, and accepts browser requests
+  only from `https://local.drizzle.studio`. Use the npm script since invoking
+  Drizzle Kit Studio directly bypasses these controls.
+
+<!-- /coderabbit-ai-generated:v1 -->
 - Stock per size needs variants, which are out of scope for now.
