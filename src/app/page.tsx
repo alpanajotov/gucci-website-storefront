@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/layout";
 import { MediaFrame } from "@/components/ui/media-frame";
+import { TextLink } from "@/components/ui/text-link";
 import { categories, collections, editorial, hero } from "@/data/content";
 import { getByCategory, getNewArrivals } from "@/db/queries";
 
@@ -27,7 +28,7 @@ export default async function Home() {
               <>
                 <h1 className="type-display">The winter edit</h1>
                 <div className="flex flex-wrap justify-center gap-3">
-                  <ButtonLink href="#new-in" variant="inverse">Shop new in</ButtonLink>
+                  <ButtonLink href="/new-in" variant="inverse">Shop new in</ButtonLink>
                   <ButtonLink href="#collections" variant="inverse">See collections</ButtonLink>
                 </div>
               </>
@@ -62,7 +63,12 @@ export default async function Home() {
           </ul>
         </nav>
 
-        <ProductSection id="new-in" title="New in" products={newArrivals} />
+        <ProductSection
+          id="new-in"
+          title="New in"
+          products={newArrivals}
+          action={<TextLink href="/new-in" variant="nav" className="type-small">View all</TextLink>}
+        />
 
         <Section id="collections" aria-labelledby="collections-title" className="pb-0">
           <Container className="mb-6">

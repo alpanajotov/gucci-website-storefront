@@ -34,10 +34,22 @@ function cached() {
   cacheLife("minutes");
 }
 
+/** Newest first; products added together keep their catalog order. */
+const newestFirst = [desc(products.createdAt), asc(products.id)];
+
+/** The four newest, for the homepage row. */
 export async function getNewArrivals() {
   "use cache";
   cached();
-  const rows = await selectProducts().where(eq(products.isNew, true)).orderBy(asc(products.id)).limit(4);
+  const rows = await selectProducts().where(eq(products.isNew, true)).orderBy(...newestFirst).limit(4);
+  return rows.map(toProduct);
+}
+
+/** Every product flagged new, for the New in page. */
+export async function getAllNewArrivals() {
+  "use cache";
+  cached();
+  const rows = await selectProducts().where(eq(products.isNew, true)).orderBy(...newestFirst);
   return rows.map(toProduct);
 }
 

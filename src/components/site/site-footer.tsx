@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SITE_NAME } from "@/data/content";
 
 const columns = [
-  { title: "Shop", links: [["New in", "/#new-in"], ["Bags", "/#bags"], ["Collections", "/#collections"]] },
+  { title: "Shop", links: [["New in", "/new-in"], ["Bags", "/#bags"], ["Collections", "/#collections"]] },
   { title: "Project", links: [["Design system", "/design-system"], ["Back to top", "#top"]] },
 ];
 

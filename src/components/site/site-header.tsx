@@ -9,7 +9,7 @@ import { countItems, openBag, useBag } from "@/lib/bag";
 import { cn } from "@/lib/cn";
 
 const links = [
-  { name: "New in", href: "/#new-in" },
+  { name: "New in", href: "/new-in" },
   { name: "Collections", href: "/#collections" },
   { name: "Bags", href: "/#bags" },
 ];

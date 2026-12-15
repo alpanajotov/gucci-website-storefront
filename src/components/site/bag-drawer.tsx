@@ -59,7 +59,7 @@ export function BagDrawer() {
       {lines.length === 0 ? (
         <div className="flex flex-col items-start gap-4 px-gutter py-6">
           <p className="type-lead">Your bag is empty.</p>
-          <TextLink href="/#new-in" onClick={close}>See what is new</TextLink>
+          <TextLink href="/new-in" onClick={close}>See what is new</TextLink>
         </div>
       ) : failed ? (
         <div role="alert" className="flex flex-col items-start gap-4 px-gutter py-6">

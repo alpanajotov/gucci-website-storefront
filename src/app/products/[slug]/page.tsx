@@ -29,7 +29,7 @@ async function ProductView({ params }: Pick<PageProps<"/products/[slug]">, "para
 
   // "New in" products link back to that row; the rest to their category.
   const section = product.isNew
-    ? { name: "New in", href: "/#new-in" }
+    ? { name: "New in", href: "/new-in" }
     : { name: product.category.name, href: product.category.slug === "bags" ? "/#bags" : "/#new-in" };
   const related = await getRelated(product.id, product.category.slug);
   const label = productLabel(product);
